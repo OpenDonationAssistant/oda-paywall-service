@@ -1,10 +1,12 @@
 package io.github.opendonationassistant;
 
+import io.github.opendonationassistant.rabbit.AMQPConfiguration;
 import io.github.opendonationassistant.rabbit.RabbitClient;
 import io.micronaut.context.ApplicationContextBuilder;
 import io.micronaut.context.ApplicationContextConfigurer;
 import io.micronaut.context.annotation.ContextConfigurer;
 import io.micronaut.context.annotation.Factory;
+import io.micronaut.rabbitmq.connect.ChannelInitializer;
 import io.micronaut.rabbitmq.connect.ChannelPool;
 import io.micronaut.runtime.Micronaut;
 import io.micronaut.serde.ObjectMapper;
@@ -39,6 +41,11 @@ public class Application {
     public void configure(@NonNull ApplicationContextBuilder builder) {
       builder.defaultEnvironments("allinone");
     }
+  }
+
+  @Singleton
+  public ChannelInitializer rabbitConfiguration() {
+    return new AMQPConfiguration(EventsListener.BINDING);
   }
 
   @Singleton

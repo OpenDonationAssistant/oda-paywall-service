@@ -14,14 +14,24 @@ micronaut:
   caches:
     jwks:
       expire-after-write: 240h
+  executors:
+    event-listener:
+      type: fixed
+      nThreads: 1
   security:
     authentication: bearer
     token:
       jwt:
         signatures:
+          jwks:
+            keycloak:
+              url: ${JWKS_URI}
           secret:
             generator:
               secret: ${JWT_GENERATOR_SIGNATURE_SECRET:pleaseChangeThisSecretForANewOne}
+rabbitmq:
+  rpc:
+    timeout: 3s
 datasources:
   default:
     driver-class-name: org.postgresql.Driver
